@@ -52,4 +52,10 @@ T.BossTags = {
 	["Moam"] = O, ["Buru the Gorger"] = O, ["Ayamiss the Hunter"] = O,
 	-- Temple of Ahn'Qiraj
 	["Bug Trio"] = O, ["Viscidus"] = O, ["Princess Huhuran"] = O, ["Ouro"] = O,
+	-- WoW Forever dungeons (from Wowhead / Method / guide sites, Nov 2026)
+	["Lordaeron Captain"] = R, ["Viktor the Vile"] = O,            -- Ruins of Lordaeron (Viktor: campfire event)
+	["Lyn the Ignored"] = O,                                       -- City of Dalaran
+	["Gill"] = R, ["Primeval Elemental"] = O,                      -- Drowned City (Primeval: hidden, summoned)
+	["Moontouched Wanderer"] = R, ["Gortek the Apprentice"] = R,   -- Blackmaw Hold
+	["Tunnelweb Matriarch"] = R,                                   -- Blackmaw Hold (stealthed spider rare)
 }
