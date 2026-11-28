@@ -230,8 +230,16 @@ local function SideRow(i)
 	r.extra = Text(r, "GameFontDisableSmall")
 	r.extra:SetPoint("RIGHT", -4, 0)
 	r.extra:SetJustifyH("RIGHT")
-	r:SetScript("OnEnter", function(self) if self.kind ~= "group" then self.hl:Show() end end)
-	r:SetScript("OnLeave", function(self) self.hl:Hide() end)
+	r:SetScript("OnEnter", function(self)
+		if self.kind ~= "group" then self.hl:Show() end
+		if self.tag then
+			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+			GameTooltip:AddLine(self.text:GetText())
+			GameTooltip:AddLine(self.tag == "rare" and "Rare spawn - not always there" or "Optional - summoned, event or skippable", 0.8, 0.8, 0.8)
+			GameTooltip:Show()
+		end
+	end)
+	r:SetScript("OnLeave", function(self) self.hl:Hide() GameTooltip:Hide() end)
 	r:SetScript("OnClick", function(self)
 		if self.kind == "inst" then SelectInst(self.data)
 		elseif self.kind == "boss" then S.boss = self.data S.diff = nil S.view = "browse" T:Refresh() end
@@ -256,7 +264,9 @@ local function RefreshSidebar()
 				rows[#rows + 1] = { kind = "inst", data = inst, text = T:InstName(inst), extra = lv }
 				if S.inst == inst then
 					for bi, boss in ipairs(inst.b) do
-						rows[#rows + 1] = { kind = "boss", data = bi, text = boss.n, extra = boss.x and "list" or "" }
+						local tag = T.BossTags and T.BossTags[boss.n]
+						local extra = boss.x and "list" or (tag == "rare" and "|cffc0c8d8rare|r") or (tag == "opt" and "|cff6fa8dcoptional|r") or ""
+						rows[#rows + 1] = { kind = "boss", data = bi, text = boss.n, extra = extra, tag = tag }
 					end
 				end
 			end
@@ -266,7 +276,7 @@ local function RefreshSidebar()
 	local width = SIDE_W - 30
 	for i, d in ipairs(rows) do
 		local r = SideRow(i)
-		r.kind, r.data = d.kind, d.data
+		r.kind, r.data, r.tag = d.kind, d.data, d.tag
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", 0, -y)
 		r:SetWidth(width)
